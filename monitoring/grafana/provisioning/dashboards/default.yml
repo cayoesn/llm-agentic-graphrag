@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: "Agentic GraphRAG Dashboards"
+    orgId: 1
+    folder: "AI Engineering"
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

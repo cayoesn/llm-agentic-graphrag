@@ -1,0 +1,84 @@
+{
+  "id": null,
+  "uid": "agentic-graphrag-obs",
+  "title": "Agentic Tri-Modal GraphRAG, OCR & Cognitive Memory",
+  "tags": ["rag", "graphrag", "memory", "observability"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "bargauge",
+      "title": "Agent Resource Activations (Memory, BM25, kNN, GraphRAG, HyDE, Reranker)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum by (resource) (agent_resource_activations_total)",
+          "legendFormat": "{{resource}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Agent Stage Latency P95 (seconds)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le, stage) (rate(agent_stage_latency_seconds_bucket[5m])))",
+          "legendFormat": "{{stage}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "barchart",
+      "title": "RAG Evaluation Ablation (Recall@5, MRR, NDCG@5 by Mode)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "rag_eval_metric_gauge{metric=~\"recall_at_5|mrr|ndcg_at_5|faithfulness\"}",
+          "legendFormat": "{{mode}} - {{metric}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Documents Ingested by Extension & OCR Usage",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum by (extension, ocr_used) (ingestion_files_total)",
+          "legendFormat": "{{extension}} (ocr={{ocr_used}})"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Cognitive Memory Operations (Short-Term vs Long-Term)",
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 16 },
+      "targets": [
+        {
+          "expr": "sum by (layer, operation) (memory_operations_total)",
+          "legendFormat": "{{layer}}.{{operation}}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Ebbinghaus Memory Tiers (Active / Consolidating / Cold)",
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 16 },
+      "targets": [
+        {
+          "expr": "memory_tier_items",
+          "legendFormat": "{{tier}}"
+        }
+      ]
+    }
+  ]
+}

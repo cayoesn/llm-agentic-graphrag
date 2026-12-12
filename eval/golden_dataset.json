@@ -1,0 +1,72 @@
+[
+  {
+    "id": "q01_lexical_code",
+    "category": "lexical_exact",
+    "query": "What is the required failover time when error code NX-4091 occurs?",
+    "expected_sources": ["01_architecture_policy.pdf"],
+    "expected_keywords": ["NX-4091", "15 seconds", "Project Helios"]
+  },
+  {
+    "id": "q02_rate_limit",
+    "category": "lexical_exact",
+    "query": "Which error code is returned when tenants exceed 5000 requests per minute?",
+    "expected_sources": ["01_architecture_policy.pdf"],
+    "expected_keywords": ["NX-4290", "5000"]
+  },
+  {
+    "id": "q03_ocr_scanned_pdf",
+    "category": "ocr_scanned_pdf",
+    "query": "According to directive SEC-7721, how often must encryption keys rotate?",
+    "expected_sources": ["02_scanned_security_memo.pdf"],
+    "expected_keywords": ["30 DAYS", "SEC-7721", "ZERO-TRUST VAULT"]
+  },
+  {
+    "id": "q04_ocr_image_png",
+    "category": "ocr_image",
+    "query": "What is the escalation SLA to SRE OnCall and post-mortem deadline in INC-501?",
+    "expected_sources": ["03_incident_diagram.png"],
+    "expected_keywords": ["5 MINUTES", "48 HOURS", "SRE ONCALL"]
+  },
+  {
+    "id": "q05_docx_vendor",
+    "category": "structured_docx",
+    "query": "Which vendor provides SOC2 audit logging for Zero-Trust Vault?",
+    "expected_sources": ["04_vendor_contracts.docx"],
+    "expected_keywords": ["DataShield Corp", "SOC2", "Zero-Trust Vault"]
+  },
+  {
+    "id": "q06_xlsx_finops",
+    "category": "tabular_xlsx",
+    "query": "What is the monthly FinOps budget in USD for Nexus Search and Project Helios?",
+    "expected_sources": ["05_finops_budget.xlsx"],
+    "expected_keywords": ["4200", "11800", "Nexus Search"]
+  },
+  {
+    "id": "q07_pptx_roadmap",
+    "category": "presentation_pptx",
+    "query": "Who owns the Nexus Search migration to OpenSearch and Neo4j GraphRAG?",
+    "expected_sources": ["06_q4_roadmap.pptx"],
+    "expected_keywords": ["Carlos Mendes", "OpenSearch", "Neo4j GraphRAG"]
+  },
+  {
+    "id": "q08_zip_nested_md",
+    "category": "zip_nested_docs",
+    "query": "Which authentication protocol and tenant header are required by Nexus API Guidelines?",
+    "expected_sources": ["07_onboarding_bundle.zip::nested/api_guidelines.md"],
+    "expected_keywords": ["OAuth 2.1", "PKCE", "X-Nexus-Tenant"]
+  },
+  {
+    "id": "q09_zip_nested_ocr",
+    "category": "zip_nested_ocr",
+    "query": "What hardware key is required by badge policy ZT-304 for production deploy?",
+    "expected_sources": ["07_onboarding_bundle.zip::nested/badge_access.png"],
+    "expected_keywords": ["FIDO2", "ZT-304", "PRODUCTION DEPLOY"]
+  },
+  {
+    "id": "q10_graph_multihop",
+    "category": "graph_multihop",
+    "query": "Who owns the project hosted on AlphaCloud Kubernetes infrastructure and which committee do they report to?",
+    "expected_sources": ["04_vendor_contracts.docx", "06_q4_roadmap.pptx"],
+    "expected_keywords": ["AlphaCloud", "Project Helios", "Marina Silva", "Security Committee"]
+  }
+]

@@ -1,0 +1,357 @@
+{
+  "suite_name": "nexus_7format_golden",
+  "generated_at": "2026-12-12T14:19:40.537920+00:00",
+  "ablation": [
+    {
+      "mode": "bm25_only",
+      "cases_evaluated": 10,
+      "hit_rate_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.265,
+      "mrr": 0.9333,
+      "ndcg_at_5": 0.95,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "mode": "vector_only",
+      "cases_evaluated": 10,
+      "hit_rate_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.24,
+      "mrr": 0.9333,
+      "ndcg_at_5": 0.95,
+      "context_precision": 0.995,
+      "context_recall": 1.0
+    },
+    {
+      "mode": "hybrid",
+      "cases_evaluated": 10,
+      "hit_rate_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.26,
+      "mrr": 0.9333,
+      "ndcg_at_5": 0.95,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "mode": "tri_modal",
+      "cases_evaluated": 10,
+      "hit_rate_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.24,
+      "mrr": 0.9333,
+      "ndcg_at_5": 0.95,
+      "context_precision": 0.945,
+      "context_recall": 1.0
+    }
+  ],
+  "agent_e2e": {
+    "cases_evaluated": 10,
+    "avg_faithfulness": 1.0,
+    "avg_citation_accuracy": 0.24,
+    "avg_answer_relevancy": 0.8523,
+    "per_category_recall_at_5": {
+      "graph_multihop": 1.0,
+      "lexical_exact": 1.0,
+      "ocr_image": 1.0,
+      "ocr_scanned_pdf": 1.0,
+      "presentation_pptx": 1.0,
+      "structured_docx": 1.0,
+      "tabular_xlsx": 1.0,
+      "zip_nested_docs": 1.0,
+      "zip_nested_ocr": 1.0
+    }
+  },
+  "case_details": [
+    {
+      "id": "q01_lexical_code",
+      "category": "lexical_exact",
+      "recall_at_5": 1.0,
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.2,
+      "answer_relevancy": 0.9091,
+      "cited_sources": [
+        "01_architecture_policy.pdf",
+        "07_onboarding_bundle.zip::nested/badge_access.png",
+        "03_incident_diagram.png"
+      ],
+      "graph_entities": [
+        "NX-4091",
+        "Regional Failover Rule",
+        "Code NX"
+      ],
+      "resources_activated": [
+        "short_term_memory",
+        "long_term_memory",
+        "hyde",
+        "opensearch_knn",
+        "graphrag",
+        "opensearch_bm25",
+        "reranker",
+        "llm_generate"
+      ]
+    },
+    {
+      "id": "q02_rate_limit",
+      "category": "lexical_exact",
+      "recall_at_5": 1.0,
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.2,
+      "answer_relevancy": 0.9792,
+      "cited_sources": [
+        "01_architecture_policy.pdf",
+        "05_finops_budget.xlsx",
+        "03_incident_diagram.png"
+      ],
+      "graph_entities": [
+        "Code NX"
+      ],
+      "resources_activated": [
+        "short_term_memory",
+        "long_term_memory",
+        "hyde",
+        "opensearch_knn",
+        "graphrag",
+        "opensearch_bm25",
+        "reranker",
+        "llm_generate"
+      ]
+    },
+    {
+      "id": "q03_ocr_scanned_pdf",
+      "category": "ocr_scanned_pdf",
+      "recall_at_5": 1.0,
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.2,
+      "answer_relevancy": 0.7,
+      "cited_sources": [
+        "02_scanned_security_memo.pdf",
+        "01_architecture_policy.pdf",
+        "06_q4_roadmap.pptx"
+      ],
+      "graph_entities": [
+        "SEC-7721",
+        "Scanned Security Directive",
+        "SEC",
+        "Security Committee",
+        "SecurityCommittee"
+      ],
+      "resources_activated": [
+        "short_term_memory",
+        "long_term_memory",
+        "hyde",
+        "opensearch_knn",
+        "graphrag",
+        "opensearch_bm25",
+        "reranker",
+        "llm_generate"
+      ]
+    },
+    {
+      "id": "q04_ocr_image_png",
+      "category": "ocr_image",
+      "recall_at_5": 1.0,
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.2,
+      "answer_relevancy": 0.9423,
+      "cited_sources": [
+        "03_incident_diagram.png",
+        "01_architecture_policy.pdf",
+        "04_vendor_contracts.docx"
+      ],
+      "graph_entities": [
+        "SLA",
+        "IncidentEscalationFlowINc",
+        "SRE OnCall",
+        "Contractual SLA"
+      ],
+      "resources_activated": [
+        "short_term_memory",
+        "long_term_memory",
+        "hyde",
+        "opensearch_knn",
+        "graphrag",
+        "opensearch_bm25",
+        "reranker",
+        "llm_generate"
+      ]
+    },
+    {
+      "id": "q05_docx_vendor",
+      "category": "structured_docx",
+      "recall_at_5": 1.0,
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.2,
+      "answer_relevancy": 0.9444,
+      "cited_sources": [
+        "04_vendor_contracts.docx",
+        "01_architecture_policy.pdf",
+        "02_scanned_security_memo.pdf"
+      ],
+      "graph_entities": [
+        "Zero-Trust Vault",
+        "SOC2",
+        "Audited"
+      ],
+      "resources_activated": [
+        "short_term_memory",
+        "long_term_memory",
+        "hyde",
+        "opensearch_knn",
+        "opensearch_bm25",
+        "graphrag",
+        "reranker",
+        "llm_generate"
+      ]
+    },
+    {
+      "id": "q06_xlsx_finops",
+      "category": "tabular_xlsx",
+      "recall_at_5": 1.0,
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.2,
+      "answer_relevancy": 0.4821,
+      "cited_sources": [
+        "04_vendor_contracts.docx",
+        "06_q4_roadmap.pptx",
+        "05_finops_budget.xlsx"
+      ],
+      "graph_entities": [
+        "Nexus Cloud Platform",
+        "Project Helios",
+        "Nexus Cloud Vendor",
+        "Nexus Search",
+        "MonthlyBudget"
+      ],
+      "resources_activated": [
+        "short_term_memory",
+        "long_term_memory",
+        "hyde",
+        "opensearch_knn",
+        "graphrag",
+        "opensearch_bm25",
+        "reranker",
+        "llm_generate"
+      ]
+    },
+    {
+      "id": "q07_pptx_roadmap",
+      "category": "presentation_pptx",
+      "recall_at_5": 1.0,
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.4,
+      "answer_relevancy": 0.9773,
+      "cited_sources": [
+        "06_q4_roadmap.pptx",
+        "06_q4_roadmap.pptx",
+        "07_onboarding_bundle.zip::nested/api_guidelines.md"
+      ],
+      "graph_entities": [
+        "Nexus Cloud Platform",
+        "Nexus Cloud Vendor",
+        "Nexus Search",
+        "OpenSearch",
+        "Neo4j GraphRAG"
+      ],
+      "resources_activated": [
+        "short_term_memory",
+        "long_term_memory",
+        "hyde",
+        "opensearch_knn",
+        "graphrag",
+        "opensearch_bm25",
+        "reranker",
+        "llm_generate"
+      ]
+    },
+    {
+      "id": "q08_zip_nested_md",
+      "category": "zip_nested_docs",
+      "recall_at_5": 1.0,
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.2,
+      "answer_relevancy": 0.8958,
+      "cited_sources": [
+        "07_onboarding_bundle.zip::nested/api_guidelines.md",
+        "01_architecture_policy.pdf",
+        "01_architecture_policy.pdf"
+      ],
+      "graph_entities": [
+        "Nexus Cloud Platform",
+        "API",
+        "Nexus Cloud Vendor",
+        "Nexus Search",
+        "Nexus API Guidelines"
+      ],
+      "resources_activated": [
+        "short_term_memory",
+        "long_term_memory",
+        "hyde",
+        "opensearch_knn",
+        "graphrag",
+        "opensearch_bm25",
+        "reranker",
+        "llm_generate"
+      ]
+    },
+    {
+      "id": "q09_zip_nested_ocr",
+      "category": "zip_nested_ocr",
+      "recall_at_5": 1.0,
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.2,
+      "answer_relevancy": 0.9583,
+      "cited_sources": [
+        "07_onboarding_bundle.zip::nested/badge_access.png",
+        "01_architecture_policy.pdf",
+        "01_architecture_policy.pdf"
+      ],
+      "graph_entities": [
+        "BadgePolicyZT",
+        "Hardware FIDo2"
+      ],
+      "resources_activated": [
+        "short_term_memory",
+        "long_term_memory",
+        "hyde",
+        "opensearch_knn",
+        "graphrag",
+        "opensearch_bm25",
+        "reranker",
+        "llm_generate"
+      ]
+    },
+    {
+      "id": "q10_graph_multihop",
+      "category": "graph_multihop",
+      "recall_at_5": 1.0,
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.4,
+      "answer_relevancy": 0.7344,
+      "cited_sources": [
+        "04_vendor_contracts.docx",
+        "06_q4_roadmap.pptx",
+        "01_architecture_policy.pdf"
+      ],
+      "graph_entities": [
+        "Project Helios",
+        "AlphaCloud",
+        "Kubernetes",
+        "Security Committee",
+        "SecurityCommittee"
+      ],
+      "resources_activated": [
+        "short_term_memory",
+        "long_term_memory",
+        "hyde",
+        "opensearch_knn",
+        "graphrag",
+        "opensearch_bm25",
+        "reranker",
+        "llm_generate"
+      ]
+    }
+  ]
+}

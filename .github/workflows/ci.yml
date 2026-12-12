@@ -1,0 +1,24 @@
+name: CI — Hermetic Tests, Lint & Typecheck
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Set up Python 3.12
+        run: uv venv --python 3.12 .venv
+      - name: Install dependencies
+        run: uv pip install --python .venv/bin/python -e ".[dev]"
+      - name: Lint (Ruff)
+        run: .venv/bin/ruff check app eval tests scripts
+      - name: Typecheck (Mypy)
+        run: .venv/bin/mypy app eval
+      - name: Hermetic Test Suite + Coverage
+        run: .venv/bin/pytest tests/unit tests/integration -v --cov=app --cov=eval --cov-fail-under=85
