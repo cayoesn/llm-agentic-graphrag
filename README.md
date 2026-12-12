@@ -47,52 +47,13 @@
 
 ---
 
-## 🧭 System Architecture
+## 🧭 System Architecture & Live Data Flow
 
-```mermaid
-flowchart TD
-    Client["Client (REST / SSE / CLI)"] --> API["FastAPI Gateway (:8000)"]
-    API --> Guard["Guardrails O(|T|): PII Vault + Direct/Indirect Anti-Injection"]
+<div align="center">
+  <img src="docs/assets/architecture_flow.gif" alt="llm-agentic-graphrag Animated Architecture & Data Flow" width="100%" />
+</div>
 
-    subgraph Ingestion["Multi-Format OCR & Safe ZIP Pipeline (7+ Extensions)"]
-        API -- "POST /v1/ingest/upload" --> Pipeline["IngestionPipeline / Async Redis Worker"]
-        Pipeline --> ZipGuard["ZipSafetyGuard (Zip-Slip, Zip-Bomb, Max-Depth)"]
-        ZipGuard --> Extractors["PDF (Native + Scanned OCR), PNG/JPG/TIFF (RapidOCR ONNX), DOCX, XLSX/CSV, PPTX, MD/HTML"]
-        Extractors --> Chunker["SemanticLayoutChunker + SHA-256 Deduplication"]
-        Chunker --> Embedder["FastEmbed ONNX (multilingual-e5-small, 384d)"]
-        Chunker --> GraphExt["Entity & Relation Extractor"]
-    end
-
-    subgraph Persistence["Open-Source Polyglot Persistence (~2.6 GiB RAM Total)"]
-        Embedder --> OpenSearch["OpenSearch 2.18 (BM25 PT/EN + HNSW kNN + Hybrid Pipeline)"]
-        GraphExt --> Neo4j["Neo4j 5.26 Community (Entities, Relations, Chunks, Communities)"]
-        Redis["Redis 7 (Short-Term Window + O(1) Semantic Cache + Queue)"]
-        Postgres["PostgreSQL 16 (3-Tier Long-Term Memory + User Profile)"]
-    end
-
-    subgraph Agent["LangGraph Conversational Agent"]
-        Guard --> LoadMem["load_memory (Short-Term + Ebbinghaus/MMR Long-Term)"]
-        LoadMem --> Router["route_query (memory_only | hybrid_rag | tri_modal_graphrag)"]
-        Router --> Parallel["parallel_retrieve: HyDE + BM25 + kNN + Neo4j 2-Hop"]
-        Parallel --> RRF["Tri-Modal RRF + Min-Heap Reranker O(N log K) + Compression"]
-        RRF --> Synth["synthesize_answer (Ollama qwen2.5:1.5b + Citations + Faithfulness)"]
-        Router -- "memory_only" --> Synth
-        Synth --> Persist["persist_memory (Redis + Ebbinghaus Boost + Profile Update)"]
-    end
-
-    LoadMem <--> Redis
-    LoadMem <--> Postgres
-    Parallel <--> OpenSearch
-    Parallel <--> Neo4j
-    Persist --> Redis
-    Persist --> Postgres
-
-    subgraph Obs["Observability & Automated RAG Eval"]
-        Agent -. "OTLP Spans" .-> Phoenix["Arize Phoenix UI (:6006)"]
-        API -. "/metrics" .-> Prom["Prometheus (:9090)"] --> Grafana["Grafana Dashboard (:3000)"]
-        EvalSuite["RAG Eval & 4-Way Ablation Suite"] -. "Gauges" .-> Prom
-    end
-```
+> *Animated 4-phase flow: (1) Safe `.zip` + RapidOCR ONNX ingestion into OpenSearch & Neo4j → (2) Guardrails & Redis/PostgreSQL Cognitive Memory recall → (3) Parallel Tri-Modal Retrieval (BM25 + HyDE kNN + 2-Hop Neo4j GraphRAG) → (4) Grounded Ollama synthesis, Ebbinghaus memory reinforcement & Arize Phoenix / Grafana observability. Regenerate via `python scripts/generate_architecture_gif.py`.*
 
 ---
 
